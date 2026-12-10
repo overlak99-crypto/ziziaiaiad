@@ -1,371 +1,263 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الخلاصة | Top Notes - كلية التجارة</title>
-    <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- CSS File Link -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body oncontextmenu="return false;">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>حكايتنا</title>
+<meta name="claude:search" content="Arabic romantic love-story page on a starry night theme. It opens on a sealed envelope; tapping it reveals a love letter, a live counter of days, hours, minutes and seconds, a timeline of special moments, and illustrated couple scenes. Works on phones, like an anniversary gift page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Dancing+Script:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-width column. Full-screen envelope first; after it opens, letter, counter, timeline, couple scenes, closing. Single committed look: deep wine night, peach + rose. */
+:root{
+  --bg:#240912; --bg2:#4a1428; --card:#3a1124; --ink:#fff3ea; --soft:#e8b9c4; --gold:#ffc58a; --rose:#ff8496; --line:#7a2c48; --shadow:rgba(0,0,0,.45);
+  --f-display:'Aref Ruqaa','Cairo',serif; --f-body:'Cairo','Tahoma',sans-serif; --f-script:'Dancing Script','Cairo',cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);line-height:1.9;direction:rtl;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;min-height:100vh}
+h2{font-family:var(--f-display);font-weight:700;font-size:2.1rem;margin:0;text-align:center;color:var(--gold);text-wrap:balance}
+.script{font-family:var(--f-script);direction:ltr;text-align:center}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+main{max-width:460px;margin:0 auto;position:relative;z-index:1}
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="brand-container" onclick="showPage('home')">
-            <div class="brand-title">
-                الخلاصة <span class="brand-secondary">| Top Notes</span>
-            </div>
-        </div>
+/* intro envelope */
+#intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding-block:32px}
+#intro .big{font-family:var(--f-script);font-size:3rem;color:var(--gold);line-height:1.2;direction:ltr}
+#intro .sub{color:var(--soft)}
+.envelope{position:relative;width:min(100%,340px);aspect-ratio:1.5;border:0;background:none;padding:0;cursor:pointer;margin-top:26px;font:inherit}
+.envelope .back{position:absolute;inset:0;background:linear-gradient(160deg,#ff9a82,#d9563f);border-radius:10px;box-shadow:0 20px 40px var(--shadow),0 0 40px rgba(255,143,120,.25)}
+.envelope .paper{position:absolute;inset:10% 8% 14%;background:#fff7ec;border-radius:6px;transition:transform .9s ease;display:grid;place-items:center;color:#d9563f;font-size:2rem}
+.envelope .front{position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(to bottom right,transparent 49.5%,rgba(0,0,0,.16) 50%) left/50% 100% no-repeat,
+             linear-gradient(to bottom left,transparent 49.5%,rgba(0,0,0,.16) 50%) right/50% 100% no-repeat,
+             linear-gradient(to top,rgba(255,255,255,.14),rgba(255,255,255,0) 60%)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#ffb7a2,#f27a62);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:3;border-radius:10px 10px 0 0}
+.envelope .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3cc,#ff9a76 70%);display:grid;place-items:center;color:#7a2e1a;font-size:1.3rem;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:opacity .4s;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0;animation:none}
+.envelope.open .paper{transform:translateY(-38%)}
+.hint{font-size:.9rem;color:var(--soft);margin-top:6px}
 
-        <div class="navbar-logo-center">
-            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
-        </div>
+/* revealed content */
+#content{display:flex;flex-direction:column;gap:60px;padding-block:24px 72px}
+#content section{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+#content.show section{animation:rise .9s ease both}
+#content.show section:nth-child(2){animation-delay:.25s}
+#content.show section:nth-child(3){animation-delay:.45s}
+#content.show section:nth-child(4){animation-delay:.65s}
+#content.show section:nth-child(5){animation-delay:.85s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-        <div class="nav-right-group">
-            <ul class="nav-links">
-                <li><button class="nav-btn active" onclick="showPage('home')">الرئيسية</button></li>
-                <li><button class="nav-btn" onclick="showPage('antizam')">انتظام</button></li>
-                <li><button class="nav-btn" onclick="showPage('antisab')">انتساب</button></li>
-                <li><button class="nav-btn" onclick="showPage('quizzes')">بنك الأسئلة</button></li>
-                <li><button class="nav-btn" onclick="showPage('contact')">تواصل معنا</button></li>
-            </ul>
+.letter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 22px;box-shadow:0 16px 36px var(--shadow);text-align:center;width:100%}
+.letter .script{font-size:2.3rem;line-height:1.2;color:var(--rose)}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold);justify-content:center;margin:8px 0 16px}
+.rule::before,.rule::after{content:"";height:1px;width:56px;background:var(--line)}
+.letter p{margin:0;font-size:1.05rem;line-height:2.1}
+.sign{margin-top:18px;font-family:var(--f-display);font-size:1.4rem;color:var(--gold)}
 
-            <div class="nav-right-controls">
-                <button class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع">
-                    <i class="fa-solid fa-moon" id="theme-icon"></i>
-                </button>
-                <span id="user-display" style="display:none; color: var(--accent-cyan); font-weight:bold; font-size:0.8rem;"></span>
-                <button id="auth-btn" class="btn-auth-action" onclick="openAuthModal()">
-                    <i class="fa-solid fa-right-to-bracket"></i> <span id="auth-btn-text">تسجيل الدخول</span>
-                </button>
-            </div>
-        </div>
-    </nav>
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px 10px;text-align:center;box-shadow:0 8px 20px var(--shadow);min-width:0}
+.cell b{display:block;font-family:var(--f-script);font-size:2.1rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr}
+.cell span{font-size:.7rem;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;direction:ltr;display:block}
+.since{font-family:var(--f-script);font-size:1.3rem;color:var(--soft);direction:ltr}
+.tag{margin:0;color:var(--rose);font-size:1.05rem;text-align:center}
 
-    <!-- Update Progress Banner -->
-    <div id="update-progress-banner">
-        <p style="color: var(--primary-gold); font-weight: bold; font-size: 0.9rem;">هذا الموقع تحت التحديث حاليا، فلتنتظر ثواني...</p>
-        <div class="progress-bar-container">
-            <div id="progress-bar-fill" class="progress-bar-fill"></div>
-        </div>
-    </div>
+.timeline{list-style:none;margin:0;padding:0;width:100%;position:relative;display:flex;flex-direction:column;gap:18px}
+.timeline::before{content:"";position:absolute;top:10px;bottom:10px;right:19px;width:1px;background:var(--line)}
+.timeline li{display:flex;align-items:center;gap:14px}
+.dot{flex:0 0 40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3cc,#ff9a76 70%);display:grid;place-items:center;color:#7a2e1a;font-size:1rem;box-shadow:0 4px 10px var(--shadow);position:relative}
+.ev{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 8px 20px var(--shadow)}
+.ev strong{display:block;font-weight:600}
+.ev small{font-family:var(--f-script);font-size:1.1rem;color:var(--soft);direction:ltr;display:block;text-align:right}
+.ev em{display:block;font-style:normal;font-size:.9rem;color:var(--rose)}
 
-    <div class="container">
-        <!-- Home Page -->
-        <div id="home" class="page">
-            <div class="hero-card">
-                <div class="badge-pill">
-                    <div class="badge-dot"></div>
-                    مرحباً بكم في منصة الخلاصة | Top Notes لكلية التجارة
-                </div>
+.photos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px 2px 16px;direction:rtl}
+.photo{flex:0 0 78%;scroll-snap-align:center;background:#f6efe4;padding:10px 10px 14px;border-radius:6px;box-shadow:0 14px 28px var(--shadow);min-width:0;color:#3a2a3a}
+.photo:nth-child(odd){transform:rotate(-1.5deg)}.photo:nth-child(even){transform:rotate(1.5deg)}
+.photo svg{display:block;width:100%;height:auto;border-radius:3px}
+.cap{text-align:center;font-size:.95rem;margin-top:8px;font-family:var(--f-display)}
+.nav{display:flex;gap:10px}
+.btn{font:inherit;background:var(--card);color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:6px 20px;cursor:pointer;box-shadow:0 4px 10px var(--shadow)}
+.btn:focus-visible,.envelope:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-                <h1 class="hero-title">
-                    طريقك المختصر <br>للتفوق والامتياز 🏆
-                </h1>
+.end{text-align:center}
+.seal2{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3cc,#ff9a76 70%);display:grid;place-items:center;color:#7a2e1a;font-size:1.6rem;box-shadow:0 6px 16px var(--shadow)}
+.end h2{font-size:2.4rem;color:var(--rose)}
+@media (prefers-reduced-motion:reduce){.stars i,.envelope .seal{animation:none}.envelope .paper,.envelope .flap{transition:none}#content.show section{animation:none}}
+</style>
+</head><body>
 
-                <p class="hero-desc">
-                    موقعك التعليمي الأول لكلية التجارة. جميع ملخصات المواد، شروحات الفيديو المتخصصة، الامتحانات السابقة بالإجابات النموذجية، والأسئلة التفاعلية مجاناً!
-                </p>
-
-                <div class="quote-box">
-                    " النجاح ليس صدفة، بل هو نتيجة للتخطيط الذكي وااختيار المصدر الصحيح للمذاكرة "
-                </div>
-
-                <div class="stats-container">
-                    <div class="stat-box">
-                        <div id="stat-subjects-count" class="stat-number">0</div>
-                        <div class="stat-label">إجمالي المواد المتاحة</div>
-                    </div>
-                    <div class="stat-box">
-                        <div id="stat-lectures-count" class="stat-number">0</div>
-                        <div class="stat-label">إجمالي المحاضرات المرفوعة</div>
-                    </div>
-                </div>
-
-                <div class="action-buttons-stack">
-                    <button class="btn-track-primary" onclick="showPage('antizam')">
-                        <i class="fa-solid fa-graduation-cap"></i> قسم الانتظام
-                    </button>
-                    <button class="btn-track-secondary" onclick="showPage('antisab')">
-                        <i class="fa-solid fa-user-clock"></i> قسم الانتساب
-                    </button>
-
-                    <div id="admin-notice-control" style="display:none; width: 100%; margin-top: 0.5rem;">
-                        <button class="btn-track-secondary" style="border-color: var(--primary-gold); color: var(--primary-gold);" onclick="triggerUpdateProcess()">
-                            <i class="fa-solid fa-rotate"></i> تحديث الموقع الآن
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="paths-section-title">
-                <h2>اختر مسارك</h2>
-                <p style="color:var(--text-muted); font-size:0.9rem;">روح على القسم المناسب ليك وابدأ المذاكرة</p>
-            </div>
-
-            <div class="paths-grid">
-                <div class="path-card" onclick="showPage('antizam')">
-                    <div class="path-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <h3>الانتظام</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">ملخصات ومواد طلاب الانتظام</p>
-                </div>
-                <div class="path-card" onclick="showPage('antisab')">
-                    <div class="path-icon"><i class="fa-solid fa-user-clock"></i></div>
-                    <h3>الانتساب</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">ملخصات ومواد طلاب الانتساب</p>
-                </div>
-                <div class="path-card" onclick="showPage('quizzes')">
-                    <div class="path-icon"><i class="fa-solid fa-pen-to-square"></i></div>
-                    <h3>بنك الأسئلة</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">اختبر نفسك بتصحيح تلقائي</p>
-                </div>
-                <div class="path-card" onclick="showPage('contact')">
-                    <div class="path-icon"><i class="fa-solid fa-comments"></i></div>
-                    <h3>تواصل معنا</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">الاستفسارات والاقتراحات</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Antizam Page -->
-        <div id="antizam" class="page">
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <h2>قسم الانتظام</h2>
-                <p style="color:var(--text-muted);">اختر المادة اللي محتاج ملخصاتها</p>
-            </div>
-            <div class="admin-action-bar admin-only" style="display:none;">
-                <span>لوحة التحكم: إضافة مادة لـ (انتظام)</span>
-                <button class="btn-add-subject" onclick="openAddSubjectModal('انتظام')">+ إضافة مادة جديدة</button>
-            </div>
-            <div id="antizam-grid" class="subjects-grid"></div>
-        </div>
-
-        <!-- Antisab Page -->
-        <div id="antisab" class="page">
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <h2>قسم الانتساب</h2>
-                <p style="color:var(--text-muted);">اختر المادة اللي محتاج ملخصاتها</p>
-            </div>
-            <div class="admin-action-bar admin-only" style="display:none;">
-                <span>لوحة التحكم: إضافة مادة لـ (انتساب)</span>
-                <button class="btn-add-subject" onclick="openAddSubjectModal('انتساب')">+ إضافة مادة جديدة</button>
-            </div>
-            <div id="antisab-grid" class="subjects-grid"></div>
-        </div>
-
-        <!-- Subject Detail Page -->
-        <div id="subject-detail" class="page">
-            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
-                <button class="btn-track-secondary" style="padding:0.4rem 0.9rem; font-size:0.85rem;" onclick="goBackToTrack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
-                <h2 id="current-subject-title" style="color:var(--primary-gold);">اسم المادة</h2>
-            </div>
-            <div class="admin-action-bar admin-only" style="display:none;">
-                <span>إضافة محاضرة جديدة للمادة: <b id="current-subject-name-bar"></b></span>
-                <button class="btn-add-subject" onclick="openAddLectureModal()">+ إضافة محاضرة جديدة</button>
-            </div>
-            <div id="lectures-list" class="subjects-grid"></div>
-        </div>
-
-        <!-- Lecture Detail Page -->
-        <div id="lecture-detail" class="page">
-            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
-                <button class="btn-track-secondary" style="padding:0.4rem 0.9rem; font-size:0.85rem;" onclick="goBackToSubject()"><i class="fa-solid fa-arrow-right"></i> رجوع للمادة</button>
-                <h2 id="current-lecture-title" style="color:var(--primary-gold);">اسم المحاضرة</h2>
-            </div>
-            <div id="lecture-content-list"></div>
-        </div>
-
-        <!-- Quizzes Page -->
-        <div id="quizzes" class="page">
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <h2>بنك الأسئلة والاختبارات التفاعلية</h2>
-                <p style="color:var(--text-muted);">اختر الاختبار وابدأ الحل للتقييم والتصحيح التلقائي</p>
-            </div>
-            <div class="admin-action-bar admin-only" style="display:none;">
-                <span>لوحة التحكم: إضافة اختبار جديد</span>
-                <button class="btn-add-subject" onclick="openAddQuizModal()">+ إضافة اختبار جديد</button>
-            </div>
-            <div id="quizzes-grid" class="subjects-grid"></div>
-        </div>
-
-        <!-- Quiz Solving Page -->
-        <div id="quiz-solve" class="page">
-            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
-                <button class="btn-track-secondary" style="padding:0.4rem 0.9rem; font-size:0.85rem;" onclick="showPage('quizzes')"><i class="fa-solid fa-arrow-right"></i> رجوع للأسئلة</button>
-                <h2 id="quiz-solve-title" style="color:var(--primary-gold);">عنوان الاختبار</h2>
-            </div>
-            <div id="quiz-questions-body"></div>
-        </div>
-
-        <!-- Contact Page -->
-        <div id="contact" class="page">
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <h2>تواصل معنا</h2>
-                <p style="color:var(--text-muted);">نحن هنا لمساعدتك في أي استفسار</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fa-solid fa-code"></i></div>
-                    <h3>تصميم الموقع</h3>
-                    <h2 style="color:var(--primary-gold); margin:0.5rem 0;">زياد نادر </h2>
-                    <p style="color:var(--text-muted); font-size:0.85rem;">تم تصميم وتطوير هذا الموقع بعناية ليكون سهل الاستخدام وأنيق المظهر لطلاب كلية التجارة.</p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fa-solid fa-book-open"></i></div>
-                    <h3>إعداد الملخصات</h3>
-                    <h2 style="color:var(--primary-gold); margin:0.5rem 0;">محمود & إسراء</h2>
-                    <p style="color:var(--text-muted); font-size:0.85rem;">الملخصات والشروحات الموجودة على الموقع من إعداد فريق متخصص لخدمة طلاب الانتظام والانتساب.</p>
-                </div>
-            </div>
-
-            <div style="text-align:center; background:var(--card-bg); border:1px solid var(--card-border); padding:2rem; border-radius:16px;">
-                <h3>هل لديك سؤال أو اقتراح؟</h3>
-                <p style="color:var(--text-muted); margin:0.5rem 0 1.5rem 0;">تواصل معنا مباشرة عبر واتساب وسنرد عليك في أقرب وقت</p>
-                <button class="whatsapp-btn" onclick="openWhatsAppModal()">
-                    <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;"></i> راسلنا على واتساب
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Back to Top Button -->
-    <button id="back-to-top" onclick="scrollToTop()" title="العودة للأعلى">
-        <i class="fa-solid fa-arrow-up"></i>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<main>
+  <section id="intro">
+    <div class="big">for you</div>
+    <div class="sub">كل اللي بينا هنا</div>
+    <button class="envelope" id="env" aria-label="افتح الظرف">
+      <div class="back"></div>
+      <div class="paper">♥</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
     </button>
+    <div class="hint">اضغط على الظرف</div>
+  </section>
 
-    <!-- Auth Modal -->
-    <div id="auth-modal" class="modal" style="display:flex;">
-        <div class="login-card">
-            <h2 style="color:var(--primary-gold); margin-bottom:0.3rem;">الخلاصة | Top Notes</h2>
-            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.5rem;">يرجى تسجيل الدخول للمتابعة إلى المنصة</p>
-            
-            <div class="form-group">
-                <label>البريد الإلكتروني</label>
-                <input type="email" id="auth-email" placeholder="example@email.com">
-            </div>
-            <div class="form-group">
-                <label>كلمة المرور</label>
-                <input type="password" id="auth-pass" placeholder="••••••••">
-            </div>
-            <button class="btn-submit" onclick="handleAuth()">دخول للمنصة</button>
-        </div>
-    </div>
+  <div id="content" hidden>
+    <section id="letter">
+      <div class="letter">
+        <div class="script">my favorite person</div>
+        <div class="rule">♥</div>
+        <p id="letterText"></p>
+        <div class="sign" id="sign"></div>
+      </div>
+    </section>
 
-    <!-- Student Name Modal -->
-    <div id="student-name-modal" class="modal">
-        <div class="login-card">
-            <h3 style="color:var(--primary-gold); margin-bottom:0.5rem;">تسجيل اسم الطالب</h3>
-            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.2rem;">يرجى كتابة الاسم رباعي لبدء الاختبار وحفظ النتيجة</p>
-            <div class="form-group">
-                <label>الاسم رباعي</label>
-            </div>
-            <button class="btn-submit" onclick="startQuizWithStudentName()">بدء الاختبار الان</button>
-        </div>
-    </div>
+    <section id="counter">
+      <h2>بدايتنا</h2>
+      <div class="count" dir="ltr">
+        <div class="cell"><b id="d">0</b><span>days</span></div>
+        <div class="cell"><b id="h">0</b><span>hours</span></div>
+        <div class="cell"><b id="m">0</b><span>mins</span></div>
+        <div class="cell"><b id="s">0</b><span>secs</span></div>
+      </div>
+      <div class="since" id="since"></div>
+      <p class="tag">وكل ثانية بتعدي بنبسط أكتر إننا سوا</p>
+    </section>
 
-    <!-- Media View Modal -->
-    <div id="media-view-modal" class="modal">
-        <div class="login-card" style="max-width: 700px; width: 95%; padding: 1.5rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 id="media-modal-title" style="color: var(--primary-gold);">عرض المحتوى</h3>
-                <button onclick="closeModal('media-view-modal')" style="background:none; border:none; color:var(--text-main); font-size:1.2rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="media-modal-body" style="text-align: center; max-height: 75vh; overflow-y: auto;"></div>
-        </div>
-    </div>
+    <section id="story">
+      <h2>لحظاتنا</h2>
+      <ul class="timeline" id="timeline"></ul>
+    </section>
 
-    <!-- WhatsApp Selection Modal -->
-    <div id="whatsapp-modal" class="modal">
-        <div class="login-card" style="text-align: center;">
-            <h3 style="color:var(--primary-gold); margin-bottom: 0.5rem;">اختر من تريد مراسلته</h3>
-            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom: 1.2rem;">اضغط على الاسم للانتقال المباشر إلى واتساب</p>
-            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-                <a href="https://wa.me/201055720317" target="_blank" class="whatsapp-btn" style="text-decoration:none;">
-                    <i class="fa-brands fa-whatsapp"></i> زياد (01055720317)
-                </a>
-                <a href="https://wa.me/201116352261" target="_blank" class="whatsapp-btn" style="text-decoration:none;">
-                    <i class="fa-brands fa-whatsapp"></i> محمود (01116352261)
-                </a>
-                <a href="https://wa.me/201554322973" target="_blank" class="whatsapp-btn" style="text-decoration:none;">
-                    <i class="fa-brands fa-whatsapp"></i> إسراء (01554322973)
-                </a>
-            </div>
-            <button class="btn-track-secondary" style="width:100%; margin-top:1.2rem;" onclick="closeModal('whatsapp-modal')">إلغاء</button>
-        </div>
-    </div>
+    <section id="pics">
+      <h2>صورنا</h2>
+      <div class="photos" id="photos"></div>
+      <div class="nav">
+        <button class="btn" id="next" aria-label="الصورة التالية">→</button>
+        <button class="btn" id="prev" aria-label="الصورة السابقة">←</button>
+      </div>
+    </section>
 
-    <!-- Subject Modal -->
-    <div id="subject-modal" class="modal">
-        <div class="login-card">
-            <h3>إضافة مادة جديدة</h3>
-            <div class="form-group" style="margin-top:1rem;">
-                <label>اسم المادة</label>
-                <input type="text" id="new-subject-name" placeholder="مثال: محاسبة مالية">
-            </div>
-            <button class="btn-submit" onclick="saveSubject()">حفظ المادة</button>
-            <button class="btn-track-secondary" style="width:100%; margin-top:0.8rem;" onclick="closeModal('subject-modal')">إلغاء</button>
-        </div>
-    </div>
+    <section class="end">
+      <div class="seal2">♥</div>
+      <h2 id="forever"></h2>
+      <button class="btn" id="again">↻ اقراها تاني</button>
+    </section>
+  </div>
+</main>
 
-    <!-- Lecture Modal -->
-    <div id="lecture-modal" class="modal">
-        <div class="login-card" style="max-width: 450px;">
-            <h3>إضافة محاضرة جديدة</h3>
-            <div class="form-group" style="margin-top:1rem;">
-                <label>عنوان المحاضرة</label>
-                <input type="text" id="new-lecture-title" placeholder="عنوان المحاضرة">
-            </div>
-            <div class="form-group">
-                <label>اختر الصور</label>
-                <input type="file" id="lecture-images" multiple accept="image/*">
-            </div>
-            <div class="form-group">
-                <label>اختر الفيديوهات</label>
-                <input type="file" id="lecture-videos" multiple accept="video/*">
-            </div>
-            <div class="form-group">
-                <label>اختر الملفات أو الـ PDF (اختياري)</label>
-                <input type="file" id="lecture-files" multiple>
-            </div>
-            <button class="btn-submit" onclick="saveLectureData()">حفظ ونشر المحاضرة</button>
-            <button class="btn-track-secondary" style="width:100%; margin-top:0.8rem;" onclick="closeModal('lecture-modal')">إلغاء</button>
-        </div>
-    </div>
+<script>
+/* ====== الأسماء والتواريخ والرسالة ====== */
+const CONFIG = {
+  from: "زياد",
+  to: "هنا",
+  start: "2026-10-01T00:00:00",
+  startLabel: "October 2026",
+  letter: "حبيت أقولك إن وجودك في حياتي من أحلى الحاجات اللي حصلتلي. مهما كتبت مش هعرف أوصف إنتِ بالنسبالي إيه، بس أنا بجد مبسوط إنك في حياتي، وبحب ضحكتك وتفاصيلك وكل حاجة صغيرة فيكي. نفسي أشوفك مبسوطة دايماً وأكون سبب في ضحكتك، وربنا يجمعنا على أيام أحلى. وكل ما أفتكر الفجر اللي قولتلك فيه بحبك أبتسم.",
+  events: [
+    { t: "بداية كلامنا الجد", d: "بداية أكتوبر 2026", n: "ومن يومها وإحنا بنتكلم على طول" },
+    { t: "أول مرة قولتلك بحبك", d: "28 November 2026 · 4:54 AM", n: "في مكالمة استمرت 38 دقيقة و30 ثانية" },
+    { t: "i love youuu", d: "", n: "" }
+  ],
+  closing: "بحبك دايماً"
+};
+/* ======================================= */
+const $ = id => document.getElementById(id);
+$('letterText').textContent = CONFIG.letter;
+$('sign').textContent = 'من ' + CONFIG.from + ' إلى ' + CONFIG.to;
+$('since').textContent = 'since ' + CONFIG.startLabel;
+$('forever').textContent = CONFIG.closing;
 
-    <!-- Admin Quiz Creation Modal -->
-    <div id="quiz-modal" class="modal">
-        <div class="login-card" style="max-width: 500px;">
-            <h3>إضافة اختبار جديد</h3>
-            <div class="form-group" style="margin-top:1rem;">
-                <label>عنوان الاختبار / المحاضرة</label>
-                <input type="text" id="quiz-title-input" placeholder="مثال: أسئلة المحاضرة الأولى للمحاسبة">
-            </div>
-            <div class="form-group">
-                <label>نوع الاختبار</label>
-                <select id="quiz-type-select">
-                    <option value="tf">صح وغلط</option>
-                    <option value="mcq">اختيارات متعددة</option>
-                    <option value="essay">مقالي</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>صورة الاختبار (اختياري)</label>
-                <input type="file" id="quiz-image-input" accept="image/*">
-            </div>
-            
-            <div id="quiz-builder-area" style="max-height: 200px; overflow-y: auto; text-align: right; margin-bottom: 1rem;"></div>
+CONFIG.events.forEach(e => {
+  const li = document.createElement('li');
+  li.innerHTML = '<span class="dot">♥</span><div class="ev"><strong></strong><small></small><em></em></div>';
+  li.querySelector('strong').textContent = e.t;
+  const sm = li.querySelector('small'), em = li.querySelector('em');
+  e.d ? sm.textContent = '— ' + e.d : sm.remove();
+  e.n ? em.textContent = e.n : em.remove();
+  $('timeline').appendChild(li);
+});
 
-            <button class="btn-track-secondary" style="width:100%; margin-bottom:0.5rem;" onclick="addQuestionField()">+ إضافة سؤال جديد</button>
-            <button class="btn-submit" onclick="saveQuizData()">حفظ ونشر الاختبار</button>
-            <button class="btn-track-secondary" style="width:100%; margin-top:0.5rem;" onclick="closeModal('quiz-modal')">إلغاء</button>
-        </div>
-    </div>
+/* illustrated couple scenes */
+const stars = (seed, n) => { let o = '', x = seed; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; const a = x / 233280; x = (x * 9301 + 49297) % 233280; const b = x / 233280; o += `<circle cx="${(a*300).toFixed(0)}" cy="${(b*220).toFixed(0)}" r="${(0.6+a*1.2).toFixed(1)}" fill="#fff" opacity="${(0.4+b*0.6).toFixed(2)}"/>`; } return o; };
+const standing = (x, y) => `<g fill="#14060c"><circle cx="${x}" cy="${y-38}" r="9"/><path d="M${x-10} ${y-27}h20v36h-20z"/><path d="M${x-9} ${y+9}h8v26h-8zM${x+1} ${y+9}h8v26h-8z"/>
+<circle cx="${x+34}" cy="${y-36}" r="9"/><path d="M${x+22} ${y-26}q12-4 24 0l12 44h-48z" transform="translate(-0 0) scale(.5) translate(${x+34} 0)" opacity="0"/>
+<path d="M${x+34} ${y-27}l-15 46h30z"/><path d="M${x+20} ${y-24}q-3-12 2-16" stroke="#14060c" stroke-width="4" fill="none"/><rect x="${x+10}" y="${y-8}" width="14" height="4" rx="2"/></g>
+<path d="M${x+17} ${y-72}c-6-8-18 0-8 10l8 8 8-8c10-10-2-18-8-10z" fill="#ff8f78" transform="scale(.9) translate(${(x+17)*0.111} ${(y-72)*0.111})"/>`;
+const scenes = [
+  { cap: 'تحت القمر', svg: `<svg viewBox="0 0 300 400" role="img" aria-label="رسمة لاتنين تحت القمر"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a16"/><stop offset="1" stop-color="#e8765f"/></linearGradient><radialGradient id="m1"><stop offset="0" stop-color="#fff3e0"/><stop offset="1" stop-color="#ffd9b0"/></radialGradient></defs>
+    <rect width="300" height="400" fill="url(#g1)"/>${stars(7,60)}<circle cx="215" cy="110" r="70" fill="#ffd9b0" opacity=".12"/><circle cx="215" cy="110" r="46" fill="url(#m1)"/>
+    <path d="M0 330Q150 270 300 322V400H0z" fill="#14060c"/>${standing(112,292)}</svg>` },
+  { cap: 'على البحر', svg: `<svg viewBox="0 0 300 400" role="img" aria-label="رسمة لاتنين قاعدين على البحر"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f24"/><stop offset="1" stop-color="#f09a72"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2440"/><stop offset="1" stop-color="#1c0610"/></linearGradient></defs>
+    <rect width="300" height="400" fill="url(#g2)"/>${stars(21,50)}<circle cx="150" cy="150" r="40" fill="#ffd9b0"/>
+    <rect y="215" width="300" height="185" fill="url(#s2)"/>
+    <g stroke="#ffd9b0" stroke-linecap="round" opacity=".7"><path d="M120 232h60M128 244h44M136 256h28M142 268h16" stroke-width="3"/></g>
+    <path d="M0 330Q150 300 300 335V400H0z" fill="#14060c"/>
+    <g fill="#14060c"><circle cx="132" cy="296" r="9"/><path d="M120 308q12-8 24 0v34h-24z"/><circle cx="153" cy="299" r="9"/><path d="M143 310q12-8 24 0v32h-24z"/><path d="M144 301q-4-10 6-14" stroke="#14060c" stroke-width="5" fill="none"/></g>
+    <path d="M150 262c-6-8-18 0-8 10l8 8 8-8c10-10-2-18-8-10z" fill="#ff8f78"/></svg>` },
+  { cap: 'فوانيس', svg: `<svg viewBox="0 0 300 400" role="img" aria-label="رسمة لاتنين وفوانيس طايرة"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0812"/><stop offset="1" stop-color="#6b2a4a"/></linearGradient></defs>
+    <rect width="300" height="400" fill="url(#g3)"/>${stars(55,70)}
+    <g fill="#ffc27a"><rect x="60" y="80" width="14" height="18" rx="4" opacity=".9"/><rect x="220" y="60" width="12" height="16" rx="4" opacity=".8"/><rect x="190" y="150" width="16" height="20" rx="4"/><rect x="95" y="170" width="11" height="14" rx="3" opacity=".7"/><rect x="250" y="190" width="10" height="13" rx="3" opacity=".6"/><rect x="30" y="200" width="12" height="15" rx="3" opacity=".8"/></g>
+    <g fill="#ffc27a" opacity=".15"><circle cx="67" cy="89" r="22"/><circle cx="198" cy="160" r="26"/><circle cx="226" cy="68" r="20"/></g>
+    <path d="M0 340Q150 300 300 335V400H0z" fill="#14060c"/>${standing(112,302)}</svg>` }
+];
+scenes.forEach(s => {
+  const f = document.createElement('div');
+  f.className = 'photo';
+  f.innerHTML = s.svg + '<div class="cap"></div>';
+  f.querySelector('.cap').textContent = s.cap;
+  $('photos').appendChild(f);
+});
+const step = dir => { const p = $('photos'); p.scrollBy({left: -dir * p.clientWidth * 0.8, behavior: 'smooth'}); };
+$('next').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
 
-    <!-- JS File Link -->
-    <script src="script.js"></script>
-</body>
-</html>
+/* counter */
+const start = new Date(CONFIG.start).getTime();
+function tick() {
+  let diff = Math.max(0, Math.floor((Date.now() - start) / 1000));
+  const d = Math.floor(diff / 86400); diff %= 86400;
+  const h = Math.floor(diff / 3600); diff %= 3600;
+  const m = Math.floor(diff / 60), s = diff % 60;
+  $('d').textContent = d; $('h').textContent = h; $('m').textContent = m; $('s').textContent = s;
+}
+tick(); setInterval(tick, 1000);
+
+/* envelope → reveal */
+let opened = false;
+$('env').addEventListener('click', () => {
+  if (opened) return;
+  opened = true;
+  $('env').classList.add('open');
+  $('env').querySelector('.paper').textContent = '♥';
+  setTimeout(() => {
+    $('content').hidden = false;
+    $('content').classList.add('show');
+    $('letter').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }, 1100);
+});
+$('again').onclick = () => {
+  opened = false;
+  $('content').classList.remove('show');
+  $('content').hidden = true;
+  $('env').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+
+/* stars */
+(function () {
+  const box = $('stars');
+  for (let i = 0; i < 70; i++) {
+    const e = document.createElement('i');
+    const sz = 1 + Math.random() * 2;
+    e.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${-Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    box.appendChild(e);
+  }
+})();
+</script>
+
+</body></html>
